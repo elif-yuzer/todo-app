@@ -6,8 +6,8 @@
   --text-light: hsl(236, 9%, 61%);
   --active-blue: hsl(220, 98%, 61%);
 
-  --bg-image: url("../src/assets/images/bg-mobile-light.jpg");
-  --bg-image-desktop: url("../src/assets/images/bg-desktop-light.jpg");
+  --bg-image: url("./assets/images/bg-mobile-light.jpg");
+  --bg-image-desktop: url("./assets/images/bg-desktop-light.jpg");
 }
 
 body.dark-theme {
@@ -15,8 +15,8 @@ body.dark-theme {
   --card-bg: hsl(235, 24%, 19%);
   --text-main: hsl(234, 39%, 85%);
 
-  --bg-image: url("../src/assets/images/bg-mobile-dark.jpg");
-  --bg-image-desktop: url("../src/assets/images/bg-desktop-dark.jpg");
+  --bg-image: url("./assets/images/bg-mobile-dark.jpg");
+  --bg-image-desktop: url("./assets/images/bg-desktop-dark.jpg");
 }
 
 @layer reset {
@@ -77,6 +77,47 @@ body.dark-theme {
     align-items: center;
     gap: 2rem;
   }
+
+  .filter-btn {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.85rem;
+    color: var(--text-light);
+    transition: color 0.2s ease;
+  }
+  .filter-btn:hover {
+    color: var(--text-main);
+  }
+  .filter-btn.active {
+    color: var(--active-blue);
+  }
+  .filters {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+  }
+  .filter-box {
+    margin-top: 1.5rem;
+    border-radius: 5px;
+    justify-content: center;
+    font-weight: 700;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    gap: 1.5rem; /* eskiden 1rem — aç */
+  }
+
+  .list-footer {
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    font-size: 0.8rem;
+    color: var(--text-light);
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  }
+  #clear-btn:hover {
+    color: var(--text-main);
+  }
+
   #todo-form,
   #todo-list li,
   .list-footer,
@@ -136,28 +177,19 @@ body.dark-theme {
     list-style-type: none;
     border-bottom: 1px solid var(--primary-bg);
     cursor: pointer;
+    gap: 1rem;
 
     color: var(--text-main);
   }
-
-  .list-footer {
+  .todo-content {
+    display: flex;
     justify-content: space-between;
-    font-size: 0.8rem;
-    color: var(--text-light);
-    border-bottom-left-radius: 5px;
-    border-bottom-right-radius: 5px;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    align-items: center;
+    gap: 0.8rem;
+    flex: 1;
+    min-width: 0;
   }
-  .filter-box {
-    margin-top: 1.5rem;
-    border-radius: 5px;
-    margin-top: 1.5rem;
-    border-radius: 5px;
-    justify-content: center;
-    font-weight: 700;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-    gap: 1rem;
-  }
+
   button {
     background: none;
     border: none;
@@ -197,18 +229,12 @@ body.dark-theme {
   input[type="checkbox"]:checked {
     background: linear-gradient(135deg, #57ddff, #c058f3);
     border: none;
-  } 
+  }
 
   .completed input[type="checkbox"]::after,
   input[type="checkbox"]:checked::after {
-    content: url("./images/icon-check.svg");
+    content: url("./assets/images/icon-check.svg");
     display: block;
-  }
-  .todo-content{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: .8rem;
   }
 }
 
