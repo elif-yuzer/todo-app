@@ -1,16 +1,66 @@
-# React + Vite
+# Todo App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite ile yapılmış bir todo uygulaması. Görev ekleme, tamamlama, silme, filtreleme, isteğe bağlı tarih ve light/dark tema destekler. Veriler `localStorage` ile tarayıcıda saklanır.
 
-Currently, two official plugins are available:
+Tasarım ilhamı: [Frontend Mentor – Todo app](https://www.frontendmentor.io/challenges/todo-app-Su1_KokOW).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Özellikler
 
-## React Compiler
+- Yeni todo ekleme (isteğe bağlı tarih/saat)
+- Tamamlandı olarak işaretleme / silme
+- Filtreler: All · Active · Completed
+- Clear Completed
+- Light / dark tema (CSS variables)
+- Responsive filtre UI (mobil / desktop)
+- Todo listesinin `localStorage` ile kalıcılığı
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Teknolojiler
 
-## Expanding the ESLint configuration
+- React 19
+- Vite 7
+- CSS (`@layer`, CSS variables, container queries)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Kurulum
+
+```bash
+npm install
+npm run dev
+```
+
+Tarayıcıda genelde `http://localhost:5173` açılır.
+
+## Diğer komutlar
+
+```bash
+npm run build    # production build
+npm run preview  # build önizleme
+npm run lint     # ESLint
+```
+
+## Proje yapısı
+
+```
+src/
+├── App.jsx                 # state: todos, theme, filter
+├── main.jsx
+├── index.css
+└── components/
+    ├── Header.jsx          # başlık + tema toggle
+    ├── TodoInput.jsx       # form + tarih
+    ├── TodoList.jsx        # liste, checkbox, silme
+    └── ListFooter.jsx      # items left, filtreler, clear
+```
+
+## Öğrenme notları
+
+Bu projede özellikle şunlar pratik edildi:
+
+- **Tek kaynak state** — filtre görünümü (`filteredTodos`) ile master liste (`todos`) ayrımı
+- Silme / clear işlemlerinin her zaman master liste üzerinden güncellenmesi (`setTodos(prev => ...)`)
+- Controlled input ve form submit
+- `useEffect` ile DOM class (tema) ve `localStorage` senkronu
+- CSS variables ile tema; mobil/desktop için ayrı filtre yüzeyi, aynı handler
+
+## Lisans
+
+Kişisel / eğitim amaçlı proje.
